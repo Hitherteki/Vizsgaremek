@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HistoriX - Bejelentkezés</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+  <main class="split">
+    <section class="promo">
+      <h1 class="logo">HistoriX</h1>
+      <div class="slides">
+        <div class="slide active">
+          <h2>1000+ feladat</h2>
+          <p>Kész, letölthető történelem feladatlapok.</p>
+        </div>
+        <div class="slide">
+          <h2>Dolgozatra készülsz?</h2>
+          <p>Gyakorolj a témazáró előtt.</p>
+        </div>
+        <div class="slide">
+          <h2>Minden történelmi kor</h2>
+          <p>Az ókortól napjainkig.</p>
+        </div>
+        <div class="slide">
+          <h2>Ingyenes PDF</h2>
+          <p>Egy kattintással a gépeden.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth">
+      <form id="loginForm" class="form">
+        <h2>Üdv újra!</h2>
+        <p class="subtitle">Jelentkezz be a feladatokhoz.</p>
+        <input type="text" id="loginUser" placeholder="Felhasználónév" required>
+        <input type="password" id="loginPass" placeholder="Jelszó" required>
+        <button type="submit">Belépés</button>
+        <p class="error" id="loginError"></p>
+        <p class="switch">Nincs még fiókod? <a href="#" id="showRegister">Regisztráció</a></p>
+      </form>
+
+      <form id="registerForm" class="form hidden">
+        <h2>Csatlakozz!</h2>
+        <p class="subtitle">Hozd létre a fiókodat.</p>
+        <input type="text" id="regUser" placeholder="Felhasználónév" required>
+        <input type="email" id="regEmail" placeholder="E-mail cím" required>
+        <input type="password" id="regPass" placeholder="Jelszó (min. 4 karakter)" minlength="4" required>
+        <button type="submit">Regisztrálok</button>
+        <p class="error" id="registerError"></p>
+        <p class="switch">Van már fiókod? <a href="#" id="showLogin">Bejelentkezés</a></p>
+      </form>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

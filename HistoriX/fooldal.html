@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HistoriX - Főoldal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="main">
+  <header class="topbar">
+    <h1 class="logo">HistoriX</h1>
+    <nav>
+      <button id="profileButton" class="icon-button" title="Profilom">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path>
+        </svg>
+      </button>
+      <button id="logoutButton" class="ghost-button">Kilépés</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Keress rá arra amire kiváncsi vagy!</h2>
+    <form class="search" id="searchForm">
+        <input type="search" id="searchInput" placeholder="Keress feladat címére...">
+    </form>
+  </section>
+
+  <main class="grid">
+    <section class="category" data-goal="dolgozat">
+      <h2>Dolgozatra készülés</h2>
+      <ul>
+        <li data-topic="francia forradalom">
+          <span>Francia forradalom – témazáró</span>
+          <a href="pdf/forradalom.pdf" download title="Letöltés">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          </a>
+        </li>
+        <li data-topic="reformáció">
+          <span>Reformáció – gyakorló feladatlap</span>
+          <a href="pdf/reformacio.pdf" download title="Letöltés">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="category" data-goal="érdekesség">
+      <h2>Érdekességek</h2>
+      <ul>
+        <li data-topic="titkok">
+          <span>Történelmi titkok – kvíz</span>
+          <a href="pdf/titkok.pdf" download title="Letöltés">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          </a>
+        </li>
+        <li data-topic="találmányok">
+          <span>Híres találmányok – rejtvény</span>
+          <a href="pdf/talalmanyok.pdf" download title="Letöltés">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="category" data-goal="kor">
+      <h2>Történelmi korok</h2>
+      <ul>
+        <li data-topic="ókor rómaiak">
+          <span>Ókor – A rómaiak</span>
+          <a href="pdf/romaiak.pdf" download title="Letöltés">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          </a>
+        </li>
+        <li data-topic="középkor lovagok">
+          <span>Középkor – Lovagok és várak</span>
+          <a href="pdf/lovagok.pdf" download title="Letöltés">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          </a>
+        </li>
+        <li data-topic="újkor felfedezések">
+          <span>Újkor – Földrajzi felfedezések</span>
+          <a href="pdf/felfedezesek.pdf" download title="Letöltés">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="category" data-goal="ország">
+      <h2>Országok</h2>
+      <ul>
+        <li data-topic="magyarország honfoglalás">
+          <span>Magyarország – Honfoglalás</span>
+          <a href="pdf/honfoglalas.pdf" download title="Letöltés">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          </a>
+        </li>
+        <li data-topic="anglia">
+          <span>Anglia – A Magna Carta</span>
+          <a href="pdf/magnacarta.pdf" download title="Letöltés">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <p id="noResult" class="no-result hidden">Nincs találat.</p>
+
+  <dialog id="profileDialog">
+    <form id="profileForm" class="form">
+      <h2>Profilom</h2>
+      <label>Felhasználónév
+        <input type="text" id="profileName" readonly>
+      </label>
+      <label>E-mail cím
+        <input type="email" id="profileEmail" required>
+      </label>
+      <label>Új jelszó
+        <input type="password" id="profilePass" placeholder="Hagyd üresen, ha nem változtatod" minlength="4">
+      </label>
+      <p class="success" id="profileMessage"></p>
+      <div class="dialog-buttons">
+        <button type="submit">Mentés</button>
+        <button type="button" id="closeProfile" class="ghost-dark">Bezár</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
