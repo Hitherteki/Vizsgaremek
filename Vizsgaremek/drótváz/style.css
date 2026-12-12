@@ -1,0 +1,330 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: #222;
+  background: #fff;
+  font-family: Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.oldal {
+  width: min(1920px, 100%);
+  margin: 0 auto;
+}
+
+.fejlec {
+  display: grid;
+  grid-template-columns: 180px 1fr 120px;
+  align-items: center;
+  gap: 20px;
+  min-height: 64px;
+  padding: 10px 22px;
+  background: #dcecff;
+}
+
+.logo-hely,
+.profil-hely,
+.navigacio a,
+.kereso-mezo,
+.kereso-gomb,
+.szakasz-cim-hely,
+.osszes-link,
+.korszak-racs a,
+.szurok button,
+.feladat-racs article,
+.premium-racs div,
+.lablec-leiras,
+.lablec-linkek a {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.logo-hely {
+  height: 38px;
+  padding: 10px;
+  background: #b9d6ff;
+}
+
+.navigacio {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.navigacio a {
+  width: 105px;
+  height: 34px;
+  padding: 8px 4px;
+  background: #c9dfff;
+  font-size: 11px;
+}
+
+.profil-hely {
+  height: 34px;
+  padding: 8px 4px;
+  background: #b9d6ff;
+  font-size: 11px;
+}
+
+.kezdo-szakasz {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 34px;
+  padding: 42px 8%;
+  background: #fff0c2;
+}
+
+.kezdo-szoveg {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+}
+
+.fo-cim-hely {
+  width: 85%;
+  height: 96px;
+  padding: 20px;
+  background: #ffd979;
+  text-align: center;
+}
+
+.bevezeto-hely {
+  width: 92%;
+  height: 60px;
+  padding: 15px;
+  background: #ffe8a8;
+  text-align: center;
+}
+
+.kereso {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 8px;
+}
+
+.kereso-mezo,.kereso-gomb {
+  min-width: 0;
+  height: 44px;
+  padding: 12px 6px;
+  font-size: 11px;
+}
+
+.kereso-mezo {
+  background: #fff;
+}
+
+.kereso-gomb {
+  border: 0;
+  background: #ffc94d;
+}
+
+.elo-nezet-hely {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 300px;
+  padding: 20px;
+  overflow: hidden;
+  background: #ffd3d3;
+  text-align: center;
+}
+
+.szakasz {
+  padding: 38px 8%;
+}
+
+.korszak-szakasz {
+  background: #e2f3e2;
+}
+
+.feladat-szakasz {
+  background: #eee7ff;
+}
+
+.premium-szakasz {
+  background: #ffe5ee;
+}
+
+.szakasz-fejlec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.szakasz-cim-hely {
+  width: 280px;
+  height: 42px;
+  padding: 11px 6px;
+  background: #c8e7c8;
+  font-size: 11px;
+}
+
+.osszes-link {
+  width: 95px;
+  height: 32px;
+  padding: 8px 4px;
+  background: #b1dcb1;
+  font-size: 10px;
+}
+
+.korszak-racs,.feladat-racs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.korszak-racs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 130px;
+  padding: 15px;
+  background: #c8e7c8;
+  font-size: 12px;
+}
+
+.szurok {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.szurok button {
+  width: 110px;
+  height: 32px;
+  border: 0;
+  background: #d9caff;
+  font-size: 10px;
+}
+
+.feladat-racs article {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 210px;
+  padding: 15px;
+  background: #d9caff;
+  font-size: 11px;
+}
+
+.premium-racs {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  align-items: center;
+  gap: 30px;
+}
+
+.premium-racs div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #ffcfe0;
+  font-size: 12px;
+}
+
+.premium-racs div:first-child {
+  height: 180px;
+}
+
+.premium-racs div:last-child {
+  height: 160px;
+  background: #ffb8d1;
+}
+
+.lablec {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  padding: 30px 8%;
+  background: #e2e2e2;
+}
+
+.lablec-leiras {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  padding: 12px;
+  background: #cfcfcf;
+  font-size: 11px;
+}
+
+.lablec-linkek {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lablec-linkek a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 5px;
+  background: #cfcfcf;
+  font-size: 10px;
+}
+
+@media (max-width: 800px) {
+  .fejlec {
+    grid-template-columns: 1fr 48px;
+  }
+
+  .navigacio {
+    display: none;
+  }
+
+  .profil-hely {
+    display: block;
+  }
+
+  .kezdo-szakasz,.premium-racs {
+    grid-template-columns: 1fr;
+  }
+
+  .korszak-racs,.feladat-racs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .fejlec,.kezdo-szakasz,.szakasz,.lablec {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .korszak-racs,.feladat-racs,.kereso {
+    grid-template-columns: 1fr;
+  }
+
+  .szakasz-fejlec {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .elo-nezet-hely {
+    height: 240px;
+  }
+
+  .lablec {
+    grid-template-columns: 1fr;
+  }
+}
