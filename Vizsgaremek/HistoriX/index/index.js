@@ -1,3 +1,7 @@
+if (localStorage.getItem("currentUser")) {
+  window.location.href = "../fooldal/fooldal.html";
+}
+
 function getUsers() {
   return JSON.parse(localStorage.getItem("users")) || [];
 }
@@ -8,20 +12,31 @@ function saveUsers(users) {
 
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
+const tabLogin = document.getElementById("tabLogin");
+const tabRegister = document.getElementById("tabRegister");
 
-document.getElementById("showRegister").onclick = () => {
-  loginForm.classList.add("hidden");
-  registerForm.classList.remove("hidden");
-};
+function switchTab(mode) {
+  const isLogin = mode === "login";
+  loginForm.classList.toggle("hidden", !isLogin);
+  registerForm.classList.toggle("hidden", isLogin);
+  tabLogin.classList.toggle("active", isLogin);
+  tabRegister.classList.toggle("active", !isLogin);
+}
 
-document.getElementById("showLogin").onclick = () => {
-  registerForm.classList.add("hidden");
-  loginForm.classList.remove("hidden");
-};
+tabLogin.onclick = () => switchTab("login");
+tabRegister.onclick = () => switchTab("register");
+
+function enterAsGuest() {
+  localStorage.setItem("currentUser", "Vendég");
+  window.location.href = "../fooldal/fooldal.html";
+}
+
+document.getElementById("guestButton").onclick = enterAsGuest;
+document.getElementById("guestButtonReg").onclick = enterAsGuest;
 
 loginForm.onsubmit = (e) => {
   e.preventDefault();
-  const name = document.getElementById("loginUser").value;
+  const name = document.getElementById("loginUser").value.trim();
   const pass = document.getElementById("loginPass").value;
   const found = getUsers().find((u) => u.name === name && u.pass === pass);
 
@@ -37,12 +52,12 @@ loginForm.onsubmit = (e) => {
 
 registerForm.onsubmit = (e) => {
   e.preventDefault();
-  const name = document.getElementById("regUser").value;
-  const email = document.getElementById("regEmail").value;
+  const name = document.getElementById("regUser").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
   const pass = document.getElementById("regPass").value;
   const users = getUsers();
 
-  if (users.some((u) => u.name === name)) {
+  if (name.toLowerCase() === "vendég" || users.some((u) => u.name === name)) {
     document.getElementById("registerError").textContent = "Ez a felhasználónév már foglalt.";
     return;
   }
@@ -53,16 +68,6 @@ registerForm.onsubmit = (e) => {
   registerForm.reset();
   document.getElementById("registerError").textContent = "";
   document.getElementById("loginError").textContent = "";
-  document.getElementById("loginSuccess").textContent = "Sikeres regisztráció! Jelentkezz be.";
-  registerForm.classList.add("hidden");
-  loginForm.classList.remove("hidden");
+  document.getElementById("loginSuccess").textContent = "Sikeres regisztráció! Most már beléphetsz.";
+  switchTab("login");
 };
-
-const slides = document.querySelectorAll(".slide");
-let current = 0;
-
-setInterval(() => {
-  slides[current].classList.remove("active");
-  current = (current + 1) % slides.length;
-  slides[current].classList.add("active");
-}, 3500);
