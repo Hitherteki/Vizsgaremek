@@ -8,58 +8,73 @@
   <link rel="stylesheet" href="index.css">
 </head>
 <body>
-  <main class="split">
-    <section class="promo">
-      <div class="promo-box">
-        <h1 class="logo">HistoriX</h1>
-        <div class="slides">
-          <div class="slide active">
-            <h2>1000+ feladat</h2>
-            <p>Kész, letölthető történelem feladatlapok.</p>
-          </div>
-          <div class="slide">
-            <h2>Dolgozatra készülsz?</h2>
-            <p>Gyakorolj a témazáró előtt.</p>
-          </div>
-          <div class="slide">
-            <h2>Minden történelmi kor</h2>
-            <p>Az ókortól napjainkig.</p>
-          </div>
-          <div class="slide">
-            <h2>Ingyenes PDF</h2>
-            <p>Egy kattintással a gépeden.</p>
-          </div>
-        </div>
+<main class="split">
+  <section class="promo">
+    <div class="promo-top">
+      <img src="../HistoriXlogo.png" alt="HistoriX logó" class="brand-logo">
+      <span class="brand-name">HistoriX</span>
+    </div>
+
+    <div class="slides">
+      <div class="slide active">
+        <h2>1000+ feladatlap</h2>
+        <p>Kész, azonnal letölthető történelem feladatlapok egy helyen.</p>
       </div>
-    </section>
+      <div class="slide">
+        <h2>Dolgozatra készülsz?</h2>
+        <p>Gyakorolj célzottan a következő témazáró előtt.</p>
+      </div>
+      <div class="slide">
+        <h2>Minden korszak</h2>
+        <p>Ókortól a modern korig, átláthatóan rendszerezve.</p>
+      </div>
+      <div class="slide">
+        <h2>Ingyenes PDF</h2>
+        <p>Egy kattintással letölthető, nyomtatható anyagok.</p>
+      </div>
+    </div>
 
-    <section class="auth">
-  <div class="auth-card">
-    <form id="loginForm" class="form">
-      <h2>Üdv újra!</h2>
-      <p class="subtitle">Jelentkezz be a feladatokhoz.</p>
-      <input type="text" id="loginUser" placeholder="Felhasználónév" required>
-      <input type="password" id="loginPass" placeholder="Jelszó" required>
-      <button type="submit">Belépés</button>
-      <p class="error" id="loginError"></p>
-      <p class="success" id="loginSuccess"></p>
-      <button type="button" id="showRegister" class="outline-button">Regisztráció</button>
-    </form>
+    <div class="slide-dots" id="slideDots"></div>
+  </section>
 
-    <form id="registerForm" class="form hidden">
-      <h2>Csatlakozz!</h2>
-      <p class="subtitle">Hozd létre a fiókodat.</p>
-      <input type="text" id="regUser" placeholder="Felhasználónév" required>
-      <input type="email" id="regEmail" placeholder="E-mail cím" required>
-      <input type="password" id="regPass" placeholder="Jelszó (min. 4 karakter)" minlength="4" required>
-      <button type="submit">Regisztrálok</button>
-      <p class="error" id="registerError"></p>
-      <button type="button" id="showLogin" class="outline-button">Vissza a belépéshez</button>
-    </form>
-  </div>
-</section>
-  </main>
+  <section class="auth">
+    <div class="auth-box">
+      <div class="tabs">
+        <button type="button" id="tabLogin" class="tab active">Bejelentkezés</button>
+        <button type="button" id="tabRegister" class="tab">Regisztráció</button>
+      </div>
 
-  <script src="index.js"></script>
+      <form id="loginForm" class="form">
+        <label>Felhasználónév
+          <input type="text" id="loginUser" required>
+        </label>
+        <label>Jelszó
+          <input type="password" id="loginPass" required>
+        </label>
+        <p class="error" id="loginError"></p>
+        <p class="success" id="loginSuccess"></p>
+        <button type="submit">Belépés</button>
+        <button type="button" id="guestButton" class="guest-btn">Belépés vendégként</button>
+      </form>
+
+      <form id="registerForm" class="form hidden">
+        <label>Felhasználónév
+          <input type="text" id="regUser" required>
+        </label>
+        <label>E-mail cím
+          <input type="email" id="regEmail" required>
+        </label>
+        <label>Jelszó
+          <input type="password" id="regPass" minlength="4" placeholder="Legalább 4 karakter" required>
+        </label>
+        <p class="error" id="registerError"></p>
+        <button type="submit">Regisztráció</button>
+        <button type="button" id="guestButtonReg" class="guest-btn">Belépés vendégként</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script src="index.js"></script>
 </body>
 </html>

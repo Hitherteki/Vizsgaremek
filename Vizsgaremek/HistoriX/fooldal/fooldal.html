@@ -8,129 +8,197 @@
   <link rel="stylesheet" href="fooldal.css">
 </head>
 <body>
-  <header class="topbar">
-    <h1 class="logo">HistoriX</h1>
-    <nav>
-      <button id="profileButton" class="icon-button" title="Profilom">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="8" r="4"></circle>
-          <path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path>
-        </svg>
+<header class="topbar">
+  <div class="brand">
+    <img src="../HistoriXlogo.png" alt="HistoriX logó" class="brand-logo">
+    <h1>HistoriX</h1>
+  </div>
+
+  <div class="search-wrap">
+    <input type="search" id="searchInput" placeholder="Keresés cím vagy témakör alapján...">
+  </div>
+
+  <nav class="nav-actions">
+    <span id="userGreeting" class="user-name"></span>
+    <button id="profileButton" class="nav-btn" title="Profilom">Profil</button>
+    <button id="logoutButton" class="nav-btn accent">Kilépés</button>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <p class="sidebar-title">Kategóriák</p>
+    <div class="filter-list" id="filterList">
+      <button type="button" class="filter-btn active" data-filter="all">
+        <span>Összes feladatlap</span>
+        <span class="count" data-count="all"></span>
       </button>
-      <button id="logoutButton" class="ghost-button">Kilépés</button>
-    </nav>
-  </header>
+      <button type="button" class="filter-btn" data-filter="dolgozat">
+        <span>Dolgozatra készülés</span>
+        <span class="count" data-count="dolgozat"></span>
+      </button>
+      <button type="button" class="filter-btn" data-filter="erdekesseg">
+        <span>Érdekességek</span>
+        <span class="count" data-count="erdekesseg"></span>
+      </button>
+      <button type="button" class="filter-btn" data-filter="kor">
+        <span>Történelmi korok</span>
+        <span class="count" data-count="kor"></span>
+      </button>
+      <button type="button" class="filter-btn" data-filter="orszag">
+        <span>Országok</span>
+        <span class="count" data-count="orszag"></span>
+      </button>
+      <button type="button" class="filter-btn" data-filter="favorites">
+        <span>Kedvencek</span>
+        <span class="count" data-count="favorites"></span>
+      </button>
+    </div>
+  </aside>
 
-  <section class="hero">
-    <h2>Keress rá arra, amire kíváncsi vagy!</h2>
-    <p>Töltsd le a számodra szükséges történelem feladatlapokat egy kattintással.</p>
-    <form class="search" id="searchForm">
-      <input type="search" id="searchInput" placeholder="Keress feladat címére...">
-    </form>
-  </section>
+  <main class="content">
+    <div class="content-bar">
+      <h2 id="activeHeading">Összes feladatlap</h2>
+      <span id="resultCount" class="result-count"></span>
+    </div>
 
-  <main class="grid">
-    <section class="category" data-goal="dolgozat">
-      <h2>Dolgozatra készülés</h2>
-      <ul>
-        <li data-topic="francia forradalom">
-          <span>Francia forradalom – témazáró</span>
-          <a href="pdf/forradalom.pdf" download title="Letöltés">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
-          </a>
-        </li>
-        <li data-topic="reformáció">
-          <span>Reformáció – gyakorló feladatlap</span>
-          <a href="pdf/reformacio.pdf" download title="Letöltés">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
-          </a>
-        </li>
-      </ul>
+    <section class="cards" id="cardsGrid">
+      <article class="card" data-id="forradalom" data-category="dolgozat" data-topic="francia forradalom dolgozat temazaro">
+        <div class="card-top">
+          <span class="tag">Dolgozatra készülés</span>
+          <button type="button" class="fav-btn" title="Kedvenc">&#9734;</button>
+        </div>
+        <h3>Francia forradalom – témazáró</h3>
+        <div class="card-bottom">
+          <span class="meta">PDF</span>
+          <a href="pdf/forradalom.pdf" download class="dl-btn">Letöltés</a>
+        </div>
+      </article>
+
+      <article class="card" data-id="reformacio" data-category="dolgozat" data-topic="reformacio gyakorlo dolgozat">
+        <div class="card-top">
+          <span class="tag">Dolgozatra készülés</span>
+          <button type="button" class="fav-btn" title="Kedvenc">&#9734;</button>
+        </div>
+        <h3>Reformáció – gyakorló feladatlap</h3>
+        <div class="card-bottom">
+          <span class="meta">PDF</span>
+          <a href="pdf/reformacio.pdf" download class="dl-btn">Letöltés</a>
+        </div>
+      </article>
+
+      <article class="card" data-id="titkok" data-category="erdekesseg" data-topic="tortenelmi titkok kviz erdekesseg">
+        <div class="card-top">
+          <span class="tag">Érdekességek</span>
+          <button type="button" class="fav-btn" title="Kedvenc">&#9734;</button>
+        </div>
+        <h3>Történelmi titkok – kvíz</h3>
+        <div class="card-bottom">
+          <span class="meta">PDF</span>
+          <a href="pdf/titkok.pdf" download class="dl-btn">Letöltés</a>
+        </div>
+      </article>
+
+      <article class="card" data-id="talalmanyok" data-category="erdekesseg" data-topic="hires talalmanyok rejtveny erdekesseg">
+        <div class="card-top">
+          <span class="tag">Érdekességek</span>
+          <button type="button" class="fav-btn" title="Kedvenc">&#9734;</button>
+        </div>
+        <h3>Híres találmányok – rejtvény</h3>
+        <div class="card-bottom">
+          <span class="meta">PDF</span>
+          <a href="pdf/talalmanyok.pdf" download class="dl-btn">Letöltés</a>
+        </div>
+      </article>
+
+      <article class="card" data-id="romaiak" data-category="kor" data-topic="okor romaiak birodalom">
+        <div class="card-top">
+          <span class="tag">Történelmi korok</span>
+          <button type="button" class="fav-btn" title="Kedvenc">&#9734;</button>
+        </div>
+        <h3>Ókor – A rómaiak</h3>
+        <div class="card-bottom">
+          <span class="meta">PDF</span>
+          <a href="pdf/romaiak.pdf" download class="dl-btn">Letöltés</a>
+        </div>
+      </article>
+
+      <article class="card" data-id="lovagok" data-category="kor" data-topic="kozepkor lovagok varak">
+        <div class="card-top">
+          <span class="tag">Történelmi korok</span>
+          <button type="button" class="fav-btn" title="Kedvenc">&#9734;</button>
+        </div>
+        <h3>Középkor – Lovagok és várak</h3>
+        <div class="card-bottom">
+          <span class="meta">PDF</span>
+          <a href="pdf/lovagok.pdf" download class="dl-btn">Letöltés</a>
+        </div>
+      </article>
+
+      <article class="card" data-id="felfedezesek" data-category="kor" data-topic="ujkor foldrajzi felfedezesek">
+        <div class="card-top">
+          <span class="tag">Történelmi korok</span>
+          <button type="button" class="fav-btn" title="Kedvenc">&#9734;</button>
+        </div>
+        <h3>Újkor – Földrajzi felfedezések</h3>
+        <div class="card-bottom">
+          <span class="meta">PDF</span>
+          <a href="pdf/felfedezesek.pdf" download class="dl-btn">Letöltés</a>
+        </div>
+      </article>
+
+      <article class="card" data-id="honfoglalas" data-category="orszag" data-topic="magyarorszag honfoglalas">
+        <div class="card-top">
+          <span class="tag">Országok</span>
+          <button type="button" class="fav-btn" title="Kedvenc">&#9734;</button>
+        </div>
+        <h3>Magyarország – Honfoglalás</h3>
+        <div class="card-bottom">
+          <span class="meta">PDF</span>
+          <a href="pdf/honfoglalas.pdf" download class="dl-btn">Letöltés</a>
+        </div>
+      </article>
+
+      <article class="card" data-id="magnacarta" data-category="orszag" data-topic="anglia magna carta">
+        <div class="card-top">
+          <span class="tag">Országok</span>
+          <button type="button" class="fav-btn" title="Kedvenc">&#9734;</button>
+        </div>
+        <h3>Anglia – A Magna Carta</h3>
+        <div class="card-bottom">
+          <span class="meta">PDF</span>
+          <a href="pdf/magnacarta.pdf" download class="dl-btn">Letöltés</a>
+        </div>
+      </article>
     </section>
 
-    <section class="category" data-goal="érdekesség">
-      <h2>Érdekességek</h2>
-      <ul>
-        <li data-topic="titkok">
-          <span>Történelmi titkok – kvíz</span>
-          <a href="pdf/titkok.pdf" download title="Letöltés">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
-          </a>
-        </li>
-        <li data-topic="találmányok">
-          <span>Híres találmányok – rejtvény</span>
-          <a href="pdf/talalmanyok.pdf" download title="Letöltés">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <section class="category" data-goal="kor">
-      <h2>Történelmi korok</h2>
-      <ul>
-        <li data-topic="ókor rómaiak">
-          <span>Ókor – A rómaiak</span>
-          <a href="pdf/romaiak.pdf" download title="Letöltés">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
-          </a>
-        </li>
-        <li data-topic="középkor lovagok">
-          <span>Középkor – Lovagok és várak</span>
-          <a href="pdf/lovagok.pdf" download title="Letöltés">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
-          </a>
-        </li>
-        <li data-topic="újkor felfedezések">
-          <span>Újkor – Földrajzi felfedezések</span>
-          <a href="pdf/felfedezesek.pdf" download title="Letöltés">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <section class="category" data-goal="ország">
-      <h2>Országok</h2>
-      <ul>
-        <li data-topic="magyarország honfoglalás">
-          <span>Magyarország – Honfoglalás</span>
-          <a href="pdf/honfoglalas.pdf" download title="Letöltés">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
-          </a>
-        </li>
-        <li data-topic="anglia">
-          <span>Anglia – A Magna Carta</span>
-          <a href="pdf/magnacarta.pdf" download title="Letöltés">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>
-          </a>
-        </li>
-      </ul>
-    </section>
+    <div id="emptyState" class="empty-state hidden">
+      <p>Nincs találat a megadott szűrőkkel.</p>
+      <button type="button" id="resetFilters">Szűrők törlése</button>
+    </div>
   </main>
+</div>
 
-  <p id="noResult" class="no-result hidden">Nincs találat a keresésre.</p>
+<dialog id="profileDialog">
+  <form id="profileForm" class="profile-form">
+    <h2>Profilom</h2>
+    <label>Felhasználónév
+      <input type="text" id="profileName" readonly>
+    </label>
+    <label>E-mail cím
+      <input type="email" id="profileEmail" required>
+    </label>
+    <label>Új jelszó
+      <input type="password" id="profilePass" placeholder="Hagyd üresen, ha nem változtatod" minlength="4">
+    </label>
+    <p class="success" id="profileMessage"></p>
+    <div class="dialog-buttons">
+      <button type="submit">Mentés</button>
+      <button type="button" id="closeProfile" class="ghost-dark">Bezár</button>
+    </div>
+  </form>
+</dialog>
 
-  <dialog id="profileDialog">
-    <form id="profileForm" class="profile-form">
-      <h2>Profilom</h2>
-      <label>Felhasználónév
-        <input type="text" id="profileName" readonly>
-      </label>
-      <label>E-mail cím
-        <input type="email" id="profileEmail" required>
-      </label>
-      <label>Új jelszó
-        <input type="password" id="profilePass" placeholder="Hagyd üresen, ha nem változtatod" minlength="4">
-      </label>
-      <p class="success" id="profileMessage"></p>
-      <div class="dialog-buttons">
-        <button type="submit">Mentés</button>
-        <button type="button" id="closeProfile" class="ghost-dark">Bezár</button>
-      </div>
-    </form>
-  </dialog>
-
-  <script src="fooldal.js"></script>
+<script src="fooldal.js"></script>
 </body>
 </html>
