@@ -71,27 +71,3 @@ registerForm.onsubmit = (e) => {
   document.getElementById("loginSuccess").textContent = "Sikeres regisztráció! Most már beléphetsz.";
   switchTab("login");
 };
-
-const slides = document.querySelectorAll(".slide");
-const dotsWrap = document.getElementById("slideDots");
-let current = 0;
-
-slides.forEach((_, idx) => {
-  const dot = document.createElement("button");
-  dot.type = "button";
-  dot.className = idx === 0 ? "slide-dot active" : "slide-dot";
-  dot.onclick = () => showSlide(idx);
-  dotsWrap.appendChild(dot);
-});
-
-const dots = dotsWrap.querySelectorAll(".slide-dot");
-
-function showSlide(index) {
-  slides[current].classList.remove("active");
-  dots[current].classList.remove("active");
-  current = index;
-  slides[current].classList.add("active");
-  dots[current].classList.add("active");
-}
-
-setInterval(() => showSlide((current + 1) % slides.length), 4000);
