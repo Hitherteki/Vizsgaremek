@@ -1,0 +1,359 @@
+@import url("../index/index.css");
+
+/* Fejléc és navigáció */
+.keret { margin-inline: clamp(18px, 2.4vw, 52px); }
+header { background: #fffefa; border-bottom: 1px solid #18372a14; }
+.fejlec, nav, .fiok-menu, .keresomezo, .szurok,
+#korszakok, .rendezes, .korszak-sor, .kartya-alja, .fajltipus {
+  display: flex;
+  align-items: center;
+}
+.fejlec { min-height: 80px; gap: clamp(32px, 6vw, 95px); font-size: .95rem; }
+nav { align-self: stretch; gap: 32px; }
+nav button { position: relative; height: 100%; color: var(--halvany-szoveg); }
+nav button[aria-pressed="true"], nav button:hover { color: var(--zold); }
+nav button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  background: var(--zold);
+}
+.fiok-menu { margin-left: auto; gap: 26px; }
+.fiok-menu a {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  font-weight: 600;
+}
+.fiok-menu a:not(.fogomb):hover, #kijelentkezes:hover { color: var(--rez); }
+.szerep {
+  color: var(--halvany-szoveg);
+  border-right: 1px solid var(--szegely);
+  padding-right: 25px;
+}
+#profilLink span {
+  max-width: min(140px, 30vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Nyitókép és kereső */
+.nyitokep {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f7eedc;
+  box-shadow: inset 0 -1px #80572a16;
+}
+.nyitokep::before, .nyitokep::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.nyitokep::before {
+  background: url("../kepek/forum.webp") right 18% / 100% auto no-repeat;
+}
+.nyitokep::after {
+  background: linear-gradient(90deg, #fcf5e7ef 0%, #fbf3e4e6 19%, #fcf4e3bc 31%, #fcf4e328 51%, transparent 68%);
+}
+.nyitokep .keret { padding: clamp(42px, 3.35vw, 52px) 0; }
+.nyitokep h1 {
+  font: 600 clamp(60px, 5.2vw, 80px)/.99 var(--cimbetu);
+  letter-spacing: -.046em;
+  color: #192f2a;
+}
+h1 em { font-weight: 540; color: var(--rez); }
+.nyitokep p {
+  margin: 20px 0 25px;
+  font-size: clamp(1rem, 1.28vw, 1.13rem);
+  color: #3d473f;
+}
+.keresomezo {
+  max-width: clamp(450px, 29vw, 560px);
+  width: 100%;
+  height: 58px;
+  gap: 13px;
+  padding: 0 17px 0 20px;
+  border: 1px solid #d5c9b8;
+  background: #fffefa;
+  box-shadow: 0 4px 14px #50300710, 0 1px 3px #50300708;
+  border-radius: 12px;
+}
+.keresomezo:focus-within { outline: 2px solid var(--zold); outline-offset: 1px; }
+.keresomezo svg { width: 23px; height: 23px; color: var(--zold); }
+.keresomezo input {
+  flex: 1;
+  width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  padding: 0;
+  outline: 0;
+}
+.keresomezo input::placeholder { color: #68706d; opacity: 1; }
+kbd {
+  font: 500 14px "DM Sans", sans-serif;
+  color: #646963;
+  border: 1px solid var(--szegely);
+  border-radius: 5px;
+  background: var(--hatter);
+  padding: 2px 9px;
+}
+.keresomezo:focus-within kbd, .keresomezo:has(input:not(:placeholder-shown)) kbd { display: none; }
+
+/* Korszakok és rendezés */
+.gyujtemeny { padding: 33px 0 60px; }
+.szurok, .kartya-alja { justify-content: space-between; }
+.szurok { margin-bottom: 26px; gap: 18px; font-size: .94rem; }
+#korszakok { gap: 10px; flex-wrap: wrap; }
+#korszakok button {
+  min-height: 42px;
+  padding: 8px 19px;
+  border-radius: 24px;
+  border: 1px solid #dcdcd3;
+  background: #fffefa;
+  font-weight: 550;
+}
+#korszakok button:hover { border-color: var(--zold); }
+#korszakok button[aria-pressed="true"] { background: var(--zold); border-color: var(--zold); color: white; }
+.rendezes { position: relative; flex: none; }
+.rendezes select {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 10px 24px 10px 29px;
+  font-weight: 600;
+}
+.rendezes svg { position: absolute; pointer-events: none; }
+.rendezes svg:last-child { right: 0; width: 17px; }
+.rendezes:hover { color: var(--zold); }
+
+/* Tananyagkártyák */
+#talalatokSzama {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#tananyagLista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+article, .kartya-tartalom { display: flex; flex-direction: column; }
+article {
+  background: white;
+  border: 1px solid var(--szegely);
+  border-radius: 17px;
+  box-shadow: 0 2px 4px #392d0b06;
+  overflow: hidden;
+}
+.borito { position: relative; aspect-ratio: 2.13; background: #e6e3d6; }
+.borito img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+}
+.konyvjelzo {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #fffef9f0;
+  color: #203d37;
+  box-shadow: 0 2px 8px #11282221;
+  height: 37px;
+  width: 37px;
+}
+.konyvjelzo:hover { background: #fff; color: var(--rez); }
+.konyvjelzo[aria-pressed="true"] { color: white; background: var(--zold); }
+.konyvjelzo[aria-pressed="true"] svg { fill: currentColor; }
+.kartya-tartalom { padding: 19px 22px 14px; flex: 1; }
+.korszak-sor {
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--halvany-szoveg);
+}
+.korszak {
+  font-size: .73rem;
+  font-weight: 750;
+  letter-spacing: .095em;
+  text-transform: uppercase;
+  color: var(--rez);
+}
+.idoszak::before { content: "•"; color: #a5a399; margin-right: 10px; }
+h3 {
+  margin: 6px 0 19px;
+  font: 625 clamp(22px, 1.85vw, 27px)/1.17 var(--cimbetu);
+  letter-spacing: -.035em;
+}
+.kartya-alja {
+  padding-top: 11px;
+  border-top: 1px solid #ecebe6;
+  font-size: .91rem;
+  margin-top: auto;
+}
+.fajltipus {
+  gap: 6px;
+  color: var(--halvany-szoveg);
+  font-weight: 550;
+  font-size: .83rem;
+}
+#korszakok svg, .fajltipus svg { width: 17px; height: 17px; }
+.letoltes {
+  color: var(--zold);
+  padding: 8px 11px;
+  margin-right: -10px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.letoltes svg { width: 18px; height: 18px; stroke-width: 2; }
+.letoltes:hover { background: #eaf0ea; }
+#uresLista { padding: 48px 0; text-align: center; }
+#uresLista h2 { font: 600 30px var(--cimbetu); }
+#uresLista p { margin: 9px auto 23px; color: var(--halvany-szoveg); }
+#ertesites {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  padding: 13px 22px;
+  border-radius: 12px;
+  background: var(--szoveg);
+  box-shadow: 0 8px 26px #14282530;
+  width: max-content;
+  max-width: 90%;
+}
+
+@media (min-width: 1460px) {
+  #tananyagLista { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .nyitokep::before {
+    background-size: 87% auto;
+    mask-image: linear-gradient(90deg, transparent 13%, black 33%);
+  }
+  .nyitokep::after {
+    background: linear-gradient(90deg, #fcf5e7e8, #fcf5e78f 30%, transparent 57%);
+  }
+  .borito { aspect-ratio: 2.2; }
+}
+
+@media (min-width: 2200px) {
+  #tananyagLista { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .nyitokep::before {
+    background-size: 100% auto;
+    background-position: center 43%;
+    mask-image: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .fejlec { gap: 32px; }
+  nav { gap: 21px; }
+  .fiok-menu { gap: 16px; }
+  #tananyagLista { gap: 18px; }
+  .kartya-tartalom { padding: 17px 16px 12px; }
+  .korszak-sor { font-size: 12px; gap: 6px; }
+  .idoszak::before { margin-right: 6px; }
+  .nyitokep::before { background-size: cover; }
+  .nyitokep::after {
+    background: linear-gradient(90deg, #fcf5e7f2, #fcf5e7dc 37%, transparent 70%);
+  }
+  #korszakok { gap: 8px; }
+  #korszakok button { padding: 8px 14px; }
+  .keresomezo { max-width: 425px; }
+}
+
+@media (max-width: 1030px) {
+  .szerep { display: none; }
+}
+
+@media (max-width: 900px) {
+  .fejlec { font-size: .88rem; gap: 23px; }
+  .logo { font-size: 29px; gap: 6px; }
+  .logo img { width: 29px; }
+  nav { gap: 16px; }
+  .fiok-menu { gap: 13px; }
+  .fiok-menu .fogomb { padding: 9px 14px; }
+  .nyitokep::after {
+    background: linear-gradient(90deg, #fcf5e7f2, #fcf5e7df 43%, transparent 80%);
+  }
+  #tananyagLista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .szurok { font-size: .86rem; gap: 12px; }
+  #korszakok button { padding: 7px 12px; }
+  h3 { font-size: 24px; }
+}
+
+@media (max-width: 760px) {
+  .fejlec { flex-wrap: wrap; padding-top: 12px; gap: 5px; }
+  nav { order: 3; width: 100%; height: 46px; gap: 30px; }
+  .fiok-menu .fogomb { min-height: 38px; }
+  .nyitokep .keret { padding: 36px 0; }
+  .nyitokep h1 { font-size: 52px; }
+  .nyitokep::after {
+    background: linear-gradient(90deg, #fcf5e7fe, #fcf5e7d4 45%, transparent 90%);
+  }
+  .nyitokep p { width: 340px; max-width: 75%; }
+  .keresomezo { height: 53px; width: min(410px, 82%); }
+  .szurok {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  #korszakok button { min-height: 38px; }
+  .rendezes { align-self: flex-end; }
+  .rendezes select { padding-block: 8px; }
+  .gyujtemeny { padding-top: 22px; }
+  kbd { display: none; }
+}
+
+@media (max-width: 620px) {
+  .logo { font-size: 26px; gap: 4px; }
+  .logo img { width: 25px; height: 32px; }
+  .fiok-menu { font-size: .82rem; gap: 12px; }
+  .fiok-menu .fogomb { padding: 7px 11px; }
+  .nyitokep .keret { padding: 34px 0 25px; }
+  .nyitokep::before { background-position: 91% top; }
+  .nyitokep::after {
+    background: linear-gradient(90deg, #fcf5e7f7, #fcf5e7d9 43%, #fcf5e744 74%, transparent);
+  }
+  .nyitokep h1 { font-size: clamp(40px, 10.8vw, 53px); }
+  .nyitokep p { width: 245px; margin: 15px 0 22px; font-size: .94rem; }
+  .keresomezo { width: 100%; max-width: none; padding: 0 14px; gap: 9px; }
+  .keresomezo svg { width: 20px; }
+  .keresomezo input::placeholder { font-size: .89rem; }
+  #tananyagLista { grid-template-columns: minmax(0, 1fr); }
+  .kartya-tartalom { padding: 18px 20px 12px; }
+  #korszakok {
+    gap: 7px;
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #korszakok button { padding: 7px 5px; }
+}
+
+@media (max-width: 374px) {
+  .keret { margin-inline: 13px; }
+  .logo { font-size: 23px; }
+  .logo img { width: 21px; }
+  .fiok-menu { font-size: .75rem; gap: 8px; }
+  .fiok-menu .fogomb { padding-inline: 8px; }
+  .kartya-tartalom { padding-inline: 14px; }
+  .nyitokep::before { background-position: 84% top; }
+  .nyitokep::after {
+    background: linear-gradient(90deg, #fcf5e7fa, #fcf5e7d9 48%, #fcf5e786 69%, transparent);
+  }
+  .keresomezo { padding-inline: 10px; }
+  .keresomezo input::placeholder { font-size: .79rem; }
+  #korszakok button { padding: 6px 3px; font-size: .82rem; }
+}
