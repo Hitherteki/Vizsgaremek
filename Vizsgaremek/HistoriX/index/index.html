@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HistoriX | Bejelentkezés</title>
+  <link rel="icon" href="kepek/oszlop.svg">
+  <link rel="stylesheet" href="/index/index.css">
+  <script defer src="/index/index.js"></script>
+</head>
+<body>
+  <main class="belepes">
+    <section class="panorama">
+      <div>
+        <h1>Fedezd fel a<br><em>történelmet!</em></h1>
+        <p>Letölthető PDF-jegyzetek az ókortól a 20. századig.</p>
+      </div>
+    </section>
+
+    <section class="fiok" aria-labelledby="cim">
+      <div class="tartalom">
+        <a class="brand" href="/fooldal/fooldal.html" aria-label="HistoriX tananyagok">
+          <img src="kepek/oszlop.svg" alt=""><span>Histori<b>X</b></span>
+        </a>
+        <h2 id="cim">Bejelentkezés</h2>
+        <p id="indok"></p>
+        <form id="urlap" method="post">
+          <label for="nev" id="nevCimke">Felhasználónév vagy e-mail-cím</label>
+          <input id="nev" autocomplete="username" maxlength="254" required>
+
+          <div id="emailMezo" hidden>
+            <label for="email">E-mail-cím</label>
+            <input id="email" type="email" autocomplete="email" maxlength="254" disabled>
+          </div>
+
+          <label for="jelszo" id="jelszoCimke">Jelszó</label>
+          <div class="jelszo">
+            <input type="password" id="jelszo" autocomplete="current-password" maxlength="128" required>
+            <button type="button" class="icon" id="mutat" aria-label="Jelszó megjelenítése" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12C7 3 17 3 22 12 17 21 7 21 2 12Z"/><circle cx="12" cy="12" r="3"/>
+                <path id="athuzas" d="M3 3l18 18"/>
+              </svg>
+            </button>
+          </div>
+          <div id="ujMezo" hidden>
+            <label for="ujJelszo">Új jelszó (opcionális)</label>
+            <input type="password" id="ujJelszo" autocomplete="new-password" minlength="8" maxlength="128" disabled>
+          </div>
+
+          <p id="hiba" role="alert"></p>
+          <button type="submit" class="primary" id="kuldes">Bejelentkezés</button>
+        </form>
+        <p class="valtas"><span id="kerdes">Még nincs fiókod?</span> <button id="valtas">Regisztrálj</button></p>
+        <div class="elvalaszto"><span>vagy</span></div>
+        <a class="vendeg" href="/fooldal/fooldal.html" id="vendeg">
+          <span>Folytatás vendégként</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <noscript>A belépéshez és a tananyagokhoz engedélyezd a JavaScriptet.</noscript>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
